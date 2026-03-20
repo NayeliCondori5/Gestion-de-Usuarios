@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Guardianes de Sonrisas</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e6b24c",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#211c11",
+                        "soft-blue": "#e0f2fe",
+                        "soft-green": "#dcfce7",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Be Vietnam Pro', sans-serif; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24 }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display">
+<!-- Navegación -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10">
+<nav class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="bg-primary p-1.5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-2xl">child_care</span>
+</div>
+<span class="text-xl font-black tracking-tight text-slate-900 dark:text-white">Guardianes de Sonrisas</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Encuentra un Cuidador</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Conviértete en Cuidador</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Perfil</a>
+<a class="text-sm font-medium hover:text-primary transition-colors" href="#">Precios</a>
+</div>
+<div class="flex items-center gap-4">
+<a class="text-sm font-bold px-4 py-2 rounded-xl hover:bg-primary/10 transition-colors" href="login.html">Iniciar Sesión</a>
+<button class="bg-primary text-slate-900 text-sm font-bold px-6 py-2.5 rounded-xl hover:shadow-lg hover:shadow-primary/20 transition-all">Registrarse</button>
+</div>
+</nav>
+</header>
+<main>
+<!-- Sección Hero -->
+<section class="relative overflow-hidden py-20 px-6">
+<div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+<div class="relative z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-soft-green text-green-800 text-xs font-bold mb-6">
+<span class="material-symbols-outlined text-sm">Verificado</span>
+                        Con la confianza de más de 50.000 familias
+                    </div>
+<h1 class="text-5xl lg:text-6xl font-black leading-[1.1] mb-6 tracking-tight">
+                        Encuentra el <span class="text-primary">cuidado</span> perfecto para tus pequeños
+                    </h1>
+<p class="text-lg text-slate-600 dark:text-slate-400 mb-10 max-w-lg leading-relaxed">
+                        Conectamos padres con cuidadores verificados y con antecedentes revisados que tratan a tu familia como si fuera suya.
+                    </p>
+<div class="flex flex-col sm:flex-row gap-4">
+<button class="bg-primary text-slate-900 font-bold px-8 py-4 rounded-xl text-lg hover:scale-[1.02] transition-transform">Encontrar Cuidador</button>
+<button class="bg-soft-blue text-blue-900 font-bold px-8 py-4 rounded-xl text-lg hover:bg-blue-200 transition-colors">Ser Cuidador</button>
+</div>
+</div>
+<div class="relative">
+<div class="absolute -top-10 -right-10 w-64 h-64 bg-primary/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 -left-10 w-64 h-64 bg-soft-blue/40 rounded-full blur-3xl"></div>
+<div class="rounded-3xl overflow-hidden aspect-[4/3] shadow-2xl relative">
+<img alt="Cuidadora feliz jugando con un niño" class="w-full h-full object-cover" data-alt="Escena conmovedora de cuidadora y niño riendo juntos" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw26NI243VDA1D1t02h6Dc0I1Hbxopi6SRosRragmHv-Y73p9rRczpZH7G-jSXnV6yFIEDzxdapZ3A23C1H4zAgrGYobBPExzO6SLC01gfXmToo9ByZOC-0fmghLZUsm2rxBEcL4O8YGxJplltZ3SIaDj1OHy_4M8tIs9v8uFfXEL_gh69hhoBuc-uweRix248oylhrJMHev1Zy-3xqs9oGgsmxPgmjHYrffDKJ8aKrYd0Yha_C94lbEDo09BKYIC3hpQvmLet3KI"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Cómo Funciona -->
+<section class="py-24 bg-white dark:bg-background-dark/50">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-black mb-4">Cómo Funciona Guardianes de Sonrisas</h2>
+<p class="text-slate-600 dark:text-slate-400">Pasos simples para encontrar al nuevo mejor amigo de tu familia.</p>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="p-8 rounded-3xl bg-background-light dark:bg-background-dark border border-primary/10 text-center group hover:border-primary transition-colors">
+<div class="w-16 h-16 bg-soft-blue rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-blue-600 text-3xl">search</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Busca</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Explora perfiles detallados de cuidadores mejor calificados en tu área según tus necesidades específicas.</p>
+</div>
+<div class="p-8 rounded-3xl bg-background-light dark:bg-background-dark border border-primary/10 text-center group hover:border-primary transition-colors">
+<div class="w-16 h-16 bg-soft-green rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-green-600 text-3xl">forum</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Conecta</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Entrevista a posibles cuidadores a través de nuestro sistema de mensajería segura y verifica sus referencias.</p>
+</div>
+<div class="p-8 rounded-3xl bg-background-light dark:bg-background-dark border border-primary/10 text-center group hover:border-primary transition-colors">
+<div class="w-16 h-16 bg-primary/20 rounded-2xl flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">calendar_month</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Reserva</h3>
+<p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Programa tu reserva y paga de forma segura a través de nuestra plataforma. Tranquilidad garantizada.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Confianza y Seguridad -->
+<section class="py-24 bg-soft-blue/30">
+<div class="max-w-7xl mx-auto px-6">
+<div class="bg-white dark:bg-background-dark rounded-[2.5rem] p-8 md:p-16 flex flex-col lg:flex-row gap-12 items-center shadow-xl shadow-blue-900/5">
+<div class="lg:w-1/2">
+<h2 class="text-4xl font-black mb-6 leading-tight">La seguridad de tus hijos es nuestra <span class="text-blue-600">prioridad #1</span></h2>
+<p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">Entendemos que nada importa más que el bienestar de tus hijos. Por eso hemos construido los estándares de seguridad más rigurosos de la industria.</p>
+<ul class="space-y-6">
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-green-500 bg-green-50 rounded-full p-1 h-fit">check</span>
+<div>
+<h4 class="font-bold">Verificación de Identidad</h4>
+<p class="text-sm text-slate-500">Todos los cuidadores deben proporcionar una identificación oficial válida.</p>
+</div>
+</li>
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-green-500 bg-green-50 rounded-full p-1 h-fit">check</span>
+<div>
+<h4 class="font-bold">Verificación de Antecedentes</h4>
+<p class="text-sm text-slate-500">Revisiones de antecedentes penales obligatorias en múltiples niveles.</p>
+</div>
+</li>
+<li class="flex gap-4">
+<span class="material-symbols-outlined text-green-500 bg-green-50 rounded-full p-1 h-fit">check</span>
+<div>
+<h4 class="font-bold">Pagos Online Seguros</h4>
+<p class="text-sm text-slate-500">Transacciones encriptadas a través de proveedores líderes en la industria.</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="lg:w-1/2 grid grid-cols-2 gap-4">
+<div class="bg-soft-green/30 aspect-square rounded-3xl flex flex-col items-center justify-center p-6 text-center">
+<span class="material-symbols-outlined text-green-600 text-5xl mb-4">shield_person</span>
+<span class="font-bold">Perfiles Verificados</span>
+</div>
+<div class="bg-primary/10 aspect-square rounded-3xl flex flex-col items-center justify-center p-6 text-center translate-y-8">
+<span class="material-symbols-outlined text-primary text-5xl mb-4">workspace_premium</span>
+<span class="font-bold">Habilidades Certificadas</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Cuidadores Destacados -->
+<section class="py-24">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
+<div>
+<h2 class="text-3xl font-black mb-4">Conoce a los Mejores Cuidadores</h2>
+<p class="text-slate-600 dark:text-slate-400">Los cuidadores mejor calificados de tu vecindario</p>
+</div>
+<button class="text-primary font-bold flex items-center gap-2 hover:underline">
+                        Ver todos los cuidadores <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Tarjeta de Cuidador 1 -->
+<div class="bg-white dark:bg-background-dark border border-slate-100 dark:border-slate-800 rounded-3xl overflow-hidden hover:shadow-xl transition-all group">
+<div class="relative h-64 overflow-hidden">
+<img alt="Cuidadora Sarah" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Mujer joven profesional sonriendo para su foto de perfil" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAPYQCsoIjtcBlujQqQIqOoKMrQBuQFpkR82CPifXxZ0_jHqYUw4DBlz7SjKQI-y5uIwUTJdBi_HNPHv5kW1C5dNLwFD20Bptx8fLE4CeywMQjs7Efrn0Ur1_p_iEkmrytW-y8mt-UF5PMnzo0A7hOft_clUEZVpLdiCJ5pCa7vLtVGOUAWRjxPjtHU4K8LbCFXWOpOr6BccLnl22r07uIUV0lmOqeuensFt2-gFr6HzhvvmHvKj9uBJf7kOM3VTDC7IzLDsS9aCF4"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1 text-xs font-bold">
+<span class="material-symbols-outlined text-yellow-500 text-sm">star</span> 4.9 (124)
+                            </div>
+</div>
+<div class="p-5">
+<h3 class="font-bold text-lg">Sarah Jenkins</h3>
+<p class="text-xs text-slate-500 mb-4">Educadora Infantil • 8 años exp.</p>
+<div class="flex items-center justify-between">
+<span class="text-primary font-black">$22/h</span>
+<button class="bg-background-light dark:bg-slate-800 px-4 py-2 rounded-xl text-xs font-bold hover:bg-primary hover:text-white transition-all">Perfil</button>
+</div>
+</div>
+</div>
+<!-- Tarjeta de Cuidador 2 -->
+<div class="bg-white dark:bg-background-dark border border-slate-100 dark:border-slate-800 rounded-3xl overflow-hidden hover:shadow-xl transition-all group">
+<div class="relative h-64 overflow-hidden">
+<img alt="Cuidadora Maya" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Cuidadora amigable sonriendo al aire libre en un parque" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn205Rtc5p0-fLyGbuNQrkYsATZE0JT5gJJENSnJP8JuzYrX4cvdiwOCtF3pSmzwpdttcf9Vuy1nxjrunj7Z32kRYGwi7O2tXcK0Z04zLT4C9E94C42wx_ysljT7QB6ljjx6VWclIu5PFJ_ObpzYFNt7XCsoOHyz78gAK2OZIAB25_EYknLiohiDyaqd5FTQSVhrg9_6P8-xLZaM9osOKxJ0Prhc38m9Rc4Q7xJ3LVqp3mipYObIEXgkfQUXe4MK-71DBW0IAG-nI"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1 text-xs font-bold">
+<span class="material-symbols-outlined text-yellow-500 text-sm">star</span> 5.0 (88)
+                            </div>
+</div>
+<div class="p-5">
+<h3 class="font-bold text-lg">Maya Rodriguez</h3>
+<p class="text-xs text-slate-500 mb-4">Certificada en RCP • 5 años exp.</p>
+<div class="flex items-center justify-between">
+<span class="text-primary font-black">$20/h</span>
+<button class="bg-background-light dark:bg-slate-800 px-4 py-2 rounded-xl text-xs font-bold hover:bg-primary hover:text-white transition-all">Perfil</button>
+</div>
+</div>
+</div>
+<!-- Tarjeta de Cuidador 3 -->
+<div class="bg-white dark:bg-background-dark border border-slate-100 dark:border-slate-800 rounded-3xl overflow-hidden hover:shadow-xl transition-all group">
+<div class="relative h-64 overflow-hidden">
+<img alt="Cuidador David" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Foto de perfil de cuidador masculino cariñoso" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCE7LjLq8BOwmG-PeKFxQe5-9MmBK8zZdZcnQJkRLjX_nXaT25fbazB3kt2BB-TtjkgYYUiL6buRl02J83v97LgRrEJ8V760wdC0mpwgaN9O1KkqzQ3Nj8lErcooDeHmsiwJLEeLNZffqYRU0rWDhb_mKfMx-oN-AbpRLuwxv_vq3jQuAIkn8FU_gM1z_qo8Y28u3RR2i0y0nhZQFMcbEcLBdgucxxohw2MGPkyRqwE1q8lkcKCalmEbN2bLIvbIjxRtlEevLjzcEA"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1 text-xs font-bold">
+<span class="material-symbols-outlined text-yellow-500 text-sm">star</span> 4.8 (56)
+                            </div>
+</div>
+<div class="p-5">
+<h3 class="font-bold text-lg">David Chen</h3>
+<p class="text-xs text-slate-500 mb-4">Exp. Necesidades Especiales • 6 años exp.</p>
+<div class="flex items-center justify-between">
+<span class="text-primary font-black">$25/h</span>
+<button class="bg-background-light dark:bg-slate-800 px-4 py-2 rounded-xl text-xs font-bold hover:bg-primary hover:text-white transition-all">Perfil</button>
+</div>
+</div>
+</div>
+<!-- Tarjeta de Cuidador 4 -->
+<div class="bg-white dark:bg-background-dark border border-slate-100 dark:border-slate-800 rounded-3xl overflow-hidden hover:shadow-xl transition-all group">
+<div class="relative h-64 overflow-hidden">
+<img alt="Cuidadora Elena" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Mujer joven profesional sonriendo cálidamente" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVGkqhnjjSJk4ZbPMZJv37vRjPXZ4LVliQa3utkiQCSu9Zf47dZxe9zLFPam9vyKP2_6CUMh47foFt5SyWuK0_YTQUlwQSLgeWyM_MI2CZhFqmoUKBprjD0W2vtpETocl0dUTVAOLQe_XCWbmjmZiU4uPqiVZBo1eDHv7RwMVmTOzyGhCQDagIgvVXEcjf0Ys1oAw8SI4hL0ibrUwlgD5yKc9ve7Le2XSKW8tWm_2MSvIMPxGVX3lFCm4hrIzHBRtCe1Vl1BKddqc"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur px-2 py-1 rounded-lg flex items-center gap-1 text-xs font-bold">
+<span class="material-symbols-outlined text-yellow-500 text-sm">star</span> 5.0 (212)
+                            </div>
+</div>
+<div class="p-5">
+<h3 class="font-bold text-lg">Elena Gilbert</h3>
+<p class="text-xs text-slate-500 mb-4">Bilingüe (ES/EN) • 10 años exp.</p>
+<div class="flex items-center justify-between">
+<span class="text-primary font-black">$24/h</span>
+<button class="bg-background-light dark:bg-slate-800 px-4 py-2 rounded-xl text-xs font-bold hover:bg-primary hover:text-white transition-all">Perfil</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonios -->
+<section class="py-24 bg-background-light dark:bg-background-dark border-y border-slate-100 dark:border-slate-800">
+<div class="max-w-7xl mx-auto px-6">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-black mb-4">Voces de Familias</h2>
+<p class="text-slate-600 dark:text-slate-400">Únete a miles de familias que encuentran cuidado confiable.</p>
+</div>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="bg-white dark:bg-slate-900 p-8 rounded-3xl relative">
+<span class="material-symbols-outlined text-primary/30 text-6xl absolute top-4 right-4 leading-none">format_quote</span>
+<p class="text-slate-600 dark:text-slate-300 italic mb-8 relative z-10">"Encontramos a nuestra niñera a través de Guardianes de Sonrisas y ha sido la mejor decisión para nuestros hijos. El proceso de selección nos dio mucha tranquilidad."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-soft-blue overflow-hidden">
+<img alt="Reseña de padre" class="w-full h-full object-cover" data-alt="Primer plano de una madre feliz sonriendo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbiVqVhKxIqwhTLIRwrpIsNYqeBi0_keQ5GqqWCsWVJFm-UPJj5ZwvXLWpNC2c5SVLBB5bhgd08bxgF2L6k0PaFc9aKXT_ZX-H0E96I633rux-CXP6_cuP_bEevUNqBY5aUFHzhud8vTn8dFB5uF6h673vlYi2rLKiBahW_WiELPm9HYBlgfzi9yB4GOZQGic9Hww29g2qS2ki1XIgMNGCJlQBpkrZOEsMXHOBbaAkLa4BrfVNEB5rL6dIi0KUdr9sqwKbHFsz49Q"/>
+</div>
+<div>
+<h5 class="font-bold">Emily Thompson</h5>
+<p class="text-xs text-slate-500">Madre de dos, Austin</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-8 rounded-3xl relative">
+<span class="material-symbols-outlined text-primary/30 text-6xl absolute top-4 right-4 leading-none">format_quote</span>
+<p class="text-slate-600 dark:text-slate-300 italic mb-8 relative z-10">"La función de reserva de último minuto nos salvó cuando nuestra guardería habitual cerró. Encontramos una cuidadora maravillosa en menos de una hora."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-soft-green overflow-hidden">
+<img alt="Reseña de padre" class="w-full h-full object-cover" data-alt="Primer plano de un padre satisfecho" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxt_Qynn4hScudtsfZD9R3IjLmOsf0BmG_iix8PmjxLhuslFzwa9e7M4aNw7hDcwn_LHRJRLvDTUD1ribbFYrNvClWaWle9tp_qi6heY-r2KOFU64J62TjFH7MEIqAy-pv9ZL2GCccqPfihyYYrbiell2Lfd095c17GLF-_R0F9qvvVIoLfCpLGxvTSmoofCi4f6FB026epL6ZI9ok6usvIjO1uUIS1OfO7pASANo_xy2lzLz8GHPuWzR1SI4MdUS9l356MbwXCQg"/>
+</div>
+<div>
+<h5 class="font-bold">Marcus Rivera</h5>
+<p class="text-xs text-slate-500">Padre de tres, Denver</p>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 p-8 rounded-3xl relative">
+<span class="material-symbols-outlined text-primary/30 text-6xl absolute top-4 right-4 leading-none">format_quote</span>
+<p class="text-slate-600 dark:text-slate-300 italic mb-8 relative z-10">"Fácil de usar, pagos seguros y cuidadores de alta calidad. Guardianes de Sonrisas es ahora mi opción preferida para todas nuestras necesidades de cuidado infantil."</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-primary/20 overflow-hidden">
+<img alt="Reseña de padre" class="w-full h-full object-cover" data-alt="Primer plano de una mujer sonriente" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAr8fA5-hkBV6t0O5fEKh2QsWZScrxH81c85CF-OAj5mJ0T0QcRlgMpGGNnS6-Ywy25yFjI_gFoC4lQoaNL_DhOxLbZ-2zUXzAhG7GI-Zmlp6FeXccokfE5ILK40eUgA3YbO2T1I7TVeHKKoRaEx7VZDWSZOUoW4aaurjuRXBGfWl_xpG4AF-SyfMLR7VlNMmM-cQmeQq-9qPi9zlaWvHLOAM5tGQ0OZpGwDDefitocuVhmolC82vQUQ3puIGF82Qb1KnZBb2FGNy4"/>
+</div>
+<div>
+<h5 class="font-bold">Jessica Park</h5>
+<p class="text-xs text-slate-500">Madre de uno, Seattle</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Sección CTA -->
+<section class="py-24 px-6">
+<div class="max-w-5xl mx-auto bg-primary rounded-[3rem] p-12 text-center text-slate-900 relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none">
+<svg class="w-full h-full fill-current" viewbox="0 0 100 100">
+<circle cx="10" cy="10" r="2"></circle>
+<circle cx="90" cy="10" r="2"></circle>
+<circle cx="50" cy="50" r="2"></circle>
+<circle cx="10" cy="90" r="2"></circle>
+<circle cx="90" cy="90" r="2"></circle>
+</svg>
+</div>
+<h2 class="text-4xl font-black mb-6">¿Listo para encontrar tu pareja perfecta?</h2>
+<p class="text-lg font-medium mb-10 text-slate-800/80">Únete a miles de familias felices y encuentra un cuidador de confianza hoy.</p>
+<div class="flex flex-col sm:flex-row justify-center gap-4">
+<button class="bg-slate-900 text-white font-bold px-10 py-4 rounded-2xl hover:bg-slate-800 transition-colors">Encontrar Cuidador</button>
+<button class="bg-white text-slate-900 font-bold px-10 py-4 rounded-2xl hover:bg-slate-100 transition-colors">Prueba Gratis</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Pie de Página -->
+<footer class="bg-slate-900 text-slate-400 py-16 px-6">
+<div class="max-w-7xl mx-auto">
+<div class="grid md:grid-cols-4 gap-12 mb-16">
+<div class="col-span-1 md:col-span-1">
+<div class="flex items-center gap-2 mb-6">
+<div class="bg-primary p-1 rounded flex items-center justify-center">
+<span class="material-symbols-outlined text-slate-900 text-xl">child_care</span>
+</div>
+<span class="text-xl font-black tracking-tight text-white">Guardianes de Sonrisas</span>
+</div>
+<p class="text-sm leading-relaxed mb-6">Empoderamos a las familias para encontrar cuidado confiable y verificado para sus hijos, mientras proporcionamos trabajo flexible para cuidadores apasionados.</p>
+<div class="flex gap-4">
+<a class="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center hover:bg-primary hover:text-slate-900 transition-all" href="#"><span class="material-symbols-outlined text-lg">public</span></a>
+<a class="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center hover:bg-primary hover:text-slate-900 transition-all" href="#"><span class="material-symbols-outlined text-lg">chat</span></a>
+<a class="w-10 h-10 rounded-full border border-slate-800 flex items-center justify-center hover:bg-primary hover:text-slate-900 transition-all" href="#"><span class="material-symbols-outlined text-lg">share</span></a>
+</div>
+</div>
+<div>
+<h5 class="text-white font-bold mb-6">Plataforma</h5>
+<ul class="space-y-4 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Encontrar Cuidador</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Ser Cuidador</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Precios</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">App Móvil</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-bold mb-6">Recursos</h5>
+<ul class="space-y-4 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Centro de Seguridad</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Normas Comunitarias</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Consejos para Padres</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Centro de Ayuda</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-white font-bold mb-6">Compañía</h5>
+<ul class="space-y-4 text-sm">
+<li><a class="hover:text-primary transition-colors" href="#">Sobre Nosotros</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Empleos</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Política de Privacidad</a></li>
+<li><a class="hover:text-primary transition-colors" href="#">Términos de Servicio</a></li>
+</ul>
+</div>
+</div>
+<div class="border-t border-slate-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4 text-xs">
+<p>© 2024 Guardianes de Sonrisas Technologies Inc. Todos los derechos reservados.</p>
+<div class="flex gap-8">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">location_on</span> Sede Global</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-sm">language</span> Español (ES)</span>
+</div>
+</div>
+</div>
+</footer>
+</body>
+</html>

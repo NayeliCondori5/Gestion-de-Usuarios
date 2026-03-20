@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html class="light" lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Guardianes de Sonrisas | Mi Perfil</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#7fb3d5",  /* Cambiado para que coincida con tu login */
+                    "secondary": "#a8d5ba",
+                    "background-light": "#f0f7f4",
+                    "background-dark": "#1a2c23",
+                },
+                fontFamily: {
+                    "display": ["Be Vietnam Pro", "sans-serif"]
+                },
+                borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+            },
+        },
+    }
+</script>
+<style>
+    body { font-family: 'Be Vietnam Pro', sans-serif; }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Botón flotante para editar en móvil */
+    .mobile-edit-button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 100;
+        background-color: #7fb3d5;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(127, 179, 213, 0.4);
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .mobile-edit-button:hover {
+        transform: scale(1.1);
+    }
+    @media (min-width: 1024px) {
+        .mobile-edit-button {
+            display: none;
+        }
+    }
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+
+<!-- Banner de completar perfil (se muestra si faltan datos) -->
+<div id="completeProfileBanner" class="hidden cursor-pointer bg-primary/10 border border-primary/20 text-primary px-6 py-4 rounded-xl mb-6 mx-4 lg:mx-10 flex items-center gap-3 shadow-sm hover:bg-primary/20 transition-colors" onclick="abrirModal()">
+  <span class="material-symbols-outlined text-[28px]">info</span>
+  <div>
+    <p class="font-bold text-sm">¡Completa tu perfil!</p>
+    <p class="text-slate-600 dark:text-slate-300 text-xs">Agrega más información para conectar mejor con la comunidad.</p>
+  </div>
+</div>
+
+<!-- Navigation -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-6 py-4 lg:px-40">
+  <div class="max-w-[1200px] mx-auto flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="text-primary">
+        <span class="material-symbols-outlined text-3xl">child_care</span>
+      </div>
+      <h1 class="text-xl font-bold tracking-tight">Guardianes de Sonrisas</h1>
+    </div>
+    <div class="flex gap-3">
+      <button id="editProfileBtn" class="flex items-center justify-center rounded-xl h-10 px-4 bg-primary text-white text-sm font-bold hover:bg-primary/90 transition-colors gap-2">
+        <span class="material-symbols-outlined text-[18px]">edit</span>
+        <span class="hidden sm:inline">Editar Perfil</span>
+      </button>
+
+      <button id="logoutBtn" class="flex items-center justify-center rounded-xl h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+        <span class="material-symbols-outlined text-[20px]">logout</span>
+      </button>
+      
+    </div>
+  </div>
+</header>
+
+<main class="flex-1 max-w-[1200px] mx-auto w-full px-4 py-8 lg:px-10">
+  <div id="profileContent" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+    <!-- El contenido se llenará dinámicamente según el rol -->
+    <div class="lg:col-span-2 text-center py-20">
+      <div class="animate-pulse">
+        <p class="text-slate-400">Cargando perfil...</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Botón flotante para editar en móvil -->
+<button id="mobileEditButton" class="mobile-edit-button lg:hidden">
+  <span class="material-symbols-outlined">edit</span>
+</button>
+
+<!-- Footer -->
+<footer class="mt-20 border-t border-primary/10 bg-white dark:bg-slate-900 px-6 py-12 lg:px-40">
+  <div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+    <div class="col-span-1 md:col-span-2">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="text-primary">
+          <span class="material-symbols-outlined text-2xl">child_care</span>
+        </div>
+        <h2 class="text-lg font-bold">Guardianes de Sonrisas</h2>
+      </div>
+      <p class="text-sm text-slate-500 max-w-xs">Conectamos familias con cuidadores de confianza desde 2024. Tu tranquilidad es nuestra prioridad.</p>
+    </div>
+    <div>
+      <h4 class="font-bold text-sm mb-4">Compañía</h4>
+      <ul class="space-y-2 text-sm text-slate-500">
+        <li><a class="hover:text-primary" href="#">Sobre Nosotros</a></li>
+        <li><a class="hover:text-primary" href="#">Empleos</a></li>
+        <li><a class="hover:text-primary" href="#">Confianza y Seguridad</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold text-sm mb-4">Recursos</h4>
+      <ul class="space-y-2 text-sm text-slate-500">
+        <li><a class="hover:text-primary" href="#">Centro de Ayuda</a></li>
+        <li><a class="hover:text-primary" href="#">Normas Comunitarias</a></li>
+        <li><a class="hover:text-primary" href="#">Precios</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-[1200px] mx-auto mt-12 pt-8 border-t border-primary/5 text-center text-xs text-slate-400">
+    © 2024 Guardianes de Sonrisas Marketplace. Todos los derechos reservados.
+  </div>
+</footer>
+</div>
+
+<!-- Modal de edición de perfil -->
+<div id="editProfileModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4 overflow-y-auto">
+  <div class="bg-white dark:bg-slate-900 p-6 rounded-xl w-full max-w-2xl my-8">
+    <div class="flex justify-between items-center mb-6">
+      <h3 class="text-2xl font-bold">Completar Perfil</h3>
+      <button onclick="cerrarModal()" class="text-slate-400 hover:text-slate-600">
+        <span class="material-symbols-outlined">close</span>
+      </button>
+    </div>
+    
+    <form id="profileForm" class="space-y-4">
+      <!-- Campos comunes -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-sm font-medium mb-1">Nombre Completo</label>
+          <input type="text" id="editFullName" class="w-full border rounded-xl px-4 py-2" required>
+        </div>
+        <div>
+          <label class="block text-sm font-medium mb-1">Teléfono</label>
+          <input type="tel" id="editPhone" class="w-full border rounded-xl px-4 py-2" placeholder="+52 555 555 5555">
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Ubicación</label>
+        <input type="text" id="editLocation" class="w-full border rounded-xl px-4 py-2" placeholder="Ciudad, País">
+      </div>
+
+      <div>
+        <label class="block text-sm font-medium mb-1">Sobre mí</label>
+        <textarea id="editAbout" rows="4" class="w-full border rounded-xl px-4 py-2" placeholder="Cuéntanos sobre ti..."></textarea>
+      </div>
+
+      <!-- Campos específicos para cuidadores (se muestran según rol) -->
+      <div id="caregiverFields" class="hidden space-y-4 border-t pt-4 mt-4">
+        <h4 class="font-bold text-lg">Información Profesional</h4>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Tarifa por hora ($)</label>
+            <input type="number" id="editRate" class="w-full border rounded-xl px-4 py-2">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Años de experiencia</label>
+            <input type="number" id="editExperience" class="w-full border rounded-xl px-4 py-2">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-1">Máximo de niños que puede cuidar</label>
+          <input type="number" id="editMaxChildren" class="w-full border rounded-xl px-4 py-2">
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-1">Grupos de edad</label>
+          <select id="editAgeGroups" class="w-full border rounded-xl px-4 py-2">
+            <option value="">Selecciona...</option>
+            <option value="Bebés (0-1)">Bebés (0-1)</option>
+            <option value="Infantes (1-3)">Infantes (1-3)</option>
+            <option value="Preescolar (3-5)">Preescolar (3-5)</option>
+            <option value="Escolares (6-12)">Escolares (6-12)</option>
+            <option value="Adolescentes (13+)">Adolescentes (13+)</option>
+            <option value="Todos">Todos</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-1">Idiomas</label>
+          <input type="text" id="editLanguages" class="w-full border rounded-xl px-4 py-2" placeholder="Ej: Español, Inglés">
+        </div>
+      </div>
+
+      <!-- Campos específicos para padres -->
+      <div id="parentFields" class="hidden space-y-4 border-t pt-4 mt-4">
+        <h4 class="font-bold text-lg">Información Familiar</h4>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-medium mb-1">Número de hijos</label>
+            <input type="number" id="editChildren" class="w-full border rounded-xl px-4 py-2">
+          </div>
+          <div>
+            <label class="block text-sm font-medium mb-1">Edades de los hijos</label>
+            <input type="text" id="editChildrenAges" class="w-full border rounded-xl px-4 py-2" placeholder="Ej: 2 y 5 años">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-1">¿Qué tipo de cuidador buscas?</label>
+          <select id="editLookingFor" class="w-full border rounded-xl px-4 py-2">
+            <option value="">Selecciona...</option>
+            <option value="Niñera">Niñera</option>
+            <option value="Niñero">Niñero</option>
+            <option value="Ambos">Ambos</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="block text-sm font-medium mb-1">Necesidades especiales</label>
+          <textarea id="editSpecialNeeds" rows="2" class="w-full border rounded-xl px-4 py-2" placeholder="Describe cualquier necesidad especial..."></textarea>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-3 mt-6">
+        <button type="button" onclick="cerrarModal()" class="px-6 py-2 bg-gray-300 rounded-xl hover:bg-gray-400 transition-colors">Cancelar</button>
+        <button type="submit" class="px-6 py-2 bg-primary text-white rounded-xl hover:bg-primary/90 transition-colors">Guardar Cambios</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Firebase JS -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+  import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+  import { getFirestore, doc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDEaVBVmwfnR_2XMCFhtkNIZJSDBiCMSeI",
+    authDomain: "guardianes-de-sonrisas.firebaseapp.com",
+    projectId: "guardianes-de-sonrisas",
+    storageBucket: "guardianes-de-sonrisas.firebasestorage.app",
+    messagingSenderId: "995781366997",
+    appId: "1:995781366997:web:9ac35a7dbf659d9147be5c",
+    measurementId: "G-PQDMF5MHBE"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  let currentUser = null;
+  let userData = null;
+
+  // Función para cerrar sesión
+  document.getElementById("logoutBtn").addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+      window.location.href = "login.html";
+    } catch (error) {
+      console.error("Error al cerrar sesión:", error);
+    }
+  });
+
+  // Función para abrir modal de edición
+  window.abrirModal = function() {
+    if (!userData) return;
+    
+    // Llenar campos comunes
+    document.getElementById("editFullName").value = userData.fullName || "";
+    document.getElementById("editPhone").value = userData.phone || "";
+    document.getElementById("editLocation").value = userData.location || "";
+    document.getElementById("editAbout").value = userData.about || "";
+
+    // Mostrar campos según rol
+    if (userData.role === "sitter") {
+      document.getElementById("caregiverFields").classList.remove("hidden");
+      document.getElementById("parentFields").classList.add("hidden");
+      
+      document.getElementById("editRate").value = userData.rate || "";
+      document.getElementById("editExperience").value = userData.experience || "";
+      document.getElementById("editMaxChildren").value = userData.maxChildren || "";
+      document.getElementById("editAgeGroups").value = userData.ageGroups || "";
+      document.getElementById("editLanguages").value = userData.languages || "";
+    } else {
+      document.getElementById("parentFields").classList.remove("hidden");
+      document.getElementById("caregiverFields").classList.add("hidden");
+      
+      document.getElementById("editChildren").value = userData.children || "";
+      document.getElementById("editChildrenAges").value = userData.childrenAges || "";
+      document.getElementById("editLookingFor").value = userData.lookingFor || "";
+      document.getElementById("editSpecialNeeds").value = userData.specialNeeds || "";
+    }
+
+    document.getElementById("editProfileModal").classList.remove("hidden");
+    document.getElementById("editProfileModal").classList.add("flex");
+  }
+
+  window.cerrarModal = function() {
+    document.getElementById("editProfileModal").classList.add("hidden");
+    document.getElementById("editProfileModal").classList.remove("flex");
+  }
+
+  // Event listeners para botones de edición
+  document.getElementById("editProfileBtn").addEventListener("click", abrirModal);
+  document.getElementById("mobileEditButton").addEventListener("click", abrirModal);
+
+  // Guardar cambios del perfil
+  document.getElementById("profileForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    
+    if (!currentUser) return;
+
+    const updatedData = {
+      fullName: document.getElementById("editFullName").value,
+      phone: document.getElementById("editPhone").value,
+      location: document.getElementById("editLocation").value,
+      about: document.getElementById("editAbout").value,
+      updatedAt: new Date()
+    };
+
+    if (userData.role === "sitter") {
+      updatedData.rate = document.getElementById("editRate").value;
+      updatedData.experience = document.getElementById("editExperience").value;
+      updatedData.maxChildren = document.getElementById("editMaxChildren").value;
+      updatedData.ageGroups = document.getElementById("editAgeGroups").value;
+      updatedData.languages = document.getElementById("editLanguages").value;
+    } else {
+      updatedData.children = document.getElementById("editChildren").value;
+      updatedData.childrenAges = document.getElementById("editChildrenAges").value;
+      updatedData.lookingFor = document.getElementById("editLookingFor").value;
+      updatedData.specialNeeds = document.getElementById("editSpecialNeeds").value;
+    }
+
+    try {
+      await updateDoc(doc(db, "users", currentUser.uid), updatedData);
+      alert("Perfil actualizado correctamente");
+      cerrarModal();
+      cargarPerfil(); // Recargar perfil
+    } catch (error) {
+      alert("Error al actualizar: " + error.message);
+    }
+  });
+
+  // Función para cargar perfil
+  async function cargarPerfil() {
+    if (!currentUser) return;
+
+    const userDoc = await getDoc(doc(db, "users", currentUser.uid));
+    if (!userDoc.exists()) return;
+
+    userData = userDoc.data();
+    const profileContent = document.getElementById("profileContent");
+
+    // Verificar si el perfil está completo
+    const perfilCompleto = verificarPerfilCompleto(userData);
+    if (!perfilCompleto) {
+      document.getElementById("completeProfileBanner").classList.remove("hidden");
+    }
+
+    // Renderizar según rol
+    if (userData.role === "sitter") {
+      profileContent.innerHTML = renderPerfilCuidador(userData);
+    } else {
+      profileContent.innerHTML = renderPerfilPadre(userData);
+    }
+  }
+
+  function verificarPerfilCompleto(data) {
+    const camposComunes = ['phone', 'location', 'about'];
+    for (let campo of camposComunes) {
+      if (!data[campo]) return false;
+    }
+    
+    if (data.role === "sitter") {
+      const camposCuidador = ['rate', 'experience', 'maxChildren', 'ageGroups', 'languages'];
+      for (let campo of camposCuidador) {
+        if (!data[campo]) return false;
+      }
+    }
+    return true;
+  }
+
+  function renderPerfilCuidador(data) {
+    return `
+      <!-- Left Column -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- Hero Section -->
+        <section class="bg-white dark:bg-slate-800/50 p-6 lg:p-8 rounded-xl border border-primary/5 shadow-sm">
+          <div class="flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left">
+            <div class="relative">
+              <div class="w-32 h-32 lg:w-40 lg:h-40 rounded-full bg-cover bg-center border-4 border-primary/20 shadow-lg" style="background-image: url('https://ui-avatars.com/api/?name=${encodeURIComponent(data.fullName || "Usuario")}&background=7fb3d5&color=fff&size=200')"></div>
+              <div class="absolute bottom-1 right-1 bg-green-500 text-white rounded-full p-1 border-2 border-white flex items-center justify-center" title="Miembro Verificado">
+                <span class="material-symbols-outlined text-[16px]">check_circle</span>
+              </div>
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-2">
+                <h2 class="text-3xl font-bold">${data.fullName || "Usuario"}</h2>
+                <span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full uppercase tracking-wider">${data.verification || "Pendiente"}</span>
+              </div>
+              <p class="text-slate-500 dark:text-slate-400 flex items-center justify-center md:justify-start gap-1 mb-4">
+                <span class="material-symbols-outlined text-[18px]">location_on</span> ${data.location || "Ubicación no definida"}
+              </p>
+              <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                <div class="bg-background-light dark:bg-slate-800 px-4 py-2 rounded-lg border border-primary/10">
+                  <p class="text-xs text-slate-400 font-medium uppercase">Tarifa</p>
+                  <p class="text-lg font-bold text-primary">$${data.rate || "-"}/hora</p>
+                </div>
+                <div class="bg-background-light dark:bg-slate-800 px-4 py-2 rounded-lg border border-primary/10">
+                  <p class="text-xs text-slate-400 font-medium uppercase">Experiencia</p>
+                  <p class="text-lg font-bold text-slate-700 dark:text-slate-200">${data.experience ? data.experience + ' años' : '-'}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 flex flex-col items-center text-center shadow-sm">
+            <span class="material-symbols-outlined text-primary text-3xl mb-2">groups</span>
+            <p class="text-sm text-slate-500 mb-1">Máx. Niños</p>
+            <p class="text-xl font-bold">${data.maxChildren || "-"}</p>
+          </div>
+          <div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 flex flex-col items-center text-center shadow-sm">
+            <span class="material-symbols-outlined text-primary text-3xl mb-2">child_care</span>
+            <p class="text-sm text-slate-500 mb-1">Grupos de Edad</p>
+            <p class="text-xl font-bold">${data.ageGroups || "-"}</p>
+          </div>
+          <div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 flex flex-col items-center text-center shadow-sm">
+            <span class="material-symbols-outlined text-primary text-3xl mb-2">translate</span>
+            <p class="text-sm text-slate-500 mb-1">Idiomas</p>
+            <p class="text-xl font-bold">${data.languages || "-"}</p>
+          </div>
+        </section>
+
+        <!-- About Me -->
+        <section class="bg-white dark:bg-slate-800/50 p-8 rounded-xl border border-primary/5 shadow-sm">
+          <h3 class="text-xl font-bold mb-4">Sobre mí</h3>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            ${data.about || "Aún no has completado tu descripción personal."}
+          </p>
+        </section>
+      </div>
+
+      <!-- Right Column -->
+      <div class="space-y-6">
+        <div class="sticky top-24 space-y-6">
+          <!-- Contact Card -->
+          <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border-2 border-primary shadow-lg">
+            <button onclick="abrirModal()" class="w-full bg-primary text-white font-bold py-4 rounded-xl hover:opacity-90 transition-opacity mb-4">
+              Editar Perfil
+            </button>
+            <p class="text-[11px] text-center text-slate-400 mt-4 uppercase tracking-widest font-medium">
+              ${data.phone ? '📱 ' + data.phone : 'Agrega tu teléfono'}
+            </p>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 shadow-sm">
+            <h4 class="font-bold mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">contact_mail</span> Contacto
+            </h4>
+            <p class="text-sm mb-2"><span class="font-medium">Email:</span> ${data.email}</p>
+            <p class="text-sm"><span class="font-medium">Teléfono:</span> ${data.phone || "No especificado"}</p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderPerfilPadre(data) {
+    return `
+      <!-- Left Column -->
+      <div class="lg:col-span-2 space-y-8">
+        <!-- Hero Section -->
+        <section class="bg-white dark:bg-slate-800/50 p-6 lg:p-8 rounded-xl border border-primary/5 shadow-sm">
+          <div class="flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left">
+            <div class="relative">
+              <div class="w-32 h-32 lg:w-40 lg:h-40 rounded-full bg-cover bg-center border-4 border-primary/20 shadow-lg" style="background-image: url('https://ui-avatars.com/api/?name=${encodeURIComponent(data.fullName || "Usuario")}&background=7fb3d5&color=fff&size=200')"></div>
+              <div class="absolute bottom-1 right-1 bg-green-500 text-white rounded-full p-1 border-2 border-white flex items-center justify-center" title="Miembro Verificado">
+                <span class="material-symbols-outlined text-[16px]">check_circle</span>
+              </div>
+            </div>
+            <div class="flex-1">
+              <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-2">
+                <h2 class="text-3xl font-bold">${data.fullName || "Usuario"}</h2>
+                <span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full uppercase tracking-wider">${data.verification || "Pendiente"}</span>
+              </div>
+              <p class="text-slate-500 dark:text-slate-400 flex items-center justify-center md:justify-start gap-1 mb-4">
+                <span class="material-symbols-outlined text-[18px]">location_on</span> ${data.location || "Ubicación no definida"}
+              </p>
+              <div class="flex flex-wrap gap-4 justify-center md:justify-start">
+                <div class="bg-background-light dark:bg-slate-800 px-4 py-2 rounded-lg border border-primary/10">
+                  <p class="text-xs text-slate-400 font-medium uppercase">Hijos</p>
+                  <p class="text-lg font-bold text-primary">${data.children || "-"}</p>
+                </div>
+                <div class="bg-background-light dark:bg-slate-800 px-4 py-2 rounded-lg border border-primary/10">
+                  <p class="text-xs text-slate-400 font-medium uppercase">Busca</p>
+                  <p class="text-lg font-bold text-slate-700 dark:text-slate-200">${data.lookingFor || "-"}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Family Info -->
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 flex flex-col shadow-sm">
+            <span class="material-symbols-outlined text-primary text-3xl mb-2">family_history</span>
+            <p class="text-sm text-slate-500 mb-1">Edades de los hijos</p>
+            <p class="text-xl font-bold">${data.childrenAges || "-"}</p>
+          </div>
+          <div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 flex flex-col shadow-sm">
+            <span class="material-symbols-outlined text-primary text-3xl mb-2">healing</span>
+            <p class="text-sm text-slate-500 mb-1">Necesidades especiales</p>
+            <p class="text-xl font-bold">${data.specialNeeds || "Ninguna"}</p>
+          </div>
+        </section>
+
+        <!-- About Me -->
+        <section class="bg-white dark:bg-slate-800/50 p-8 rounded-xl border border-primary/5 shadow-sm">
+          <h3 class="text-xl font-bold mb-4">Sobre mí y mi familia</h3>
+          <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+            ${data.about || "Aún no has completado tu descripción personal."}
+          </p>
+        </section>
+      </div>
+
+      <!-- Right Column -->
+      <div class="space-y-6">
+        <div class="sticky top-24 space-y-6">
+          <!-- Contact Card -->
+          <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border-2 border-primary shadow-lg">
+            <button onclick="abrirModal()" class="w-full bg-primary text-white font-bold py-4 rounded-xl hover:opacity-90 transition-opacity mb-4">
+              Editar Perfil
+            </button>
+            <p class="text-[11px] text-center text-slate-400 mt-4 uppercase tracking-widest font-medium">
+              ${data.phone ? '📱 ' + data.phone : 'Agrega tu teléfono'}
+            </p>
+          </div>
+
+          <!-- Contact Info -->
+          <div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 shadow-sm">
+            <h4 class="font-bold mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">contact_mail</span> Contacto
+            </h4>
+            <p class="text-sm mb-2"><span class="font-medium">Email:</span> ${data.email}</p>
+            <p class="text-sm"><span class="font-medium">Teléfono:</span> ${data.phone || "No especificado"}</p>
+          </div>
+
+          <!-- Looking for -->
+          <div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 shadow-sm">
+            <h4 class="font-bold mb-4 flex items-center gap-2">
+              <span class="material-symbols-outlined text-primary">search</span> Buscando
+            </h4>
+            <p class="text-sm">
+              <span class="font-medium">Tipo de cuidador:</span> ${data.lookingFor || "No especificado"}
+            </p>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Verificar autenticación
+  onAuthStateChanged(auth, async (user) => {
+    if (user) {
+      currentUser = user;
+      await cargarPerfil();
+    } else {
+      window.location.href = "login.html";
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Elena Rodriguez - KindredCare Profile</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#e6b24c",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#211c11",
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<!-- Navigation -->
+<header class="sticky top-0 z-50 bg-background-light/80 dark:bg-background-dark/80 backdrop-blur-md border-b border-primary/10 px-6 py-4 lg:px-40">
+<div class="max-w-[1200px] mx-auto flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="text-primary">
+<svg class="w-8 h-8" fill="currentColor" viewbox="0 0 48 48">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
+</svg>
+</div>
+<h1 class="text-xl font-bold tracking-tight">KindredCare</h1>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">share</span>
+</button>
+<button class="flex items-center justify-center rounded-xl h-10 w-10 bg-primary/10 text-primary hover:bg-primary/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">favorite</span>
+</button>
+</div>
+</div>
+</header>
+<main class="flex-1 max-w-[1200px] mx-auto w-full px-4 py-8 lg:px-10">
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left Column: Profile Info -->
+<div class="lg:col-span-2 space-y-8">
+<!-- Hero Section -->
+<section class="bg-white dark:bg-slate-800/50 p-6 lg:p-8 rounded-xl border border-primary/5 shadow-sm">
+<div class="flex flex-col md:flex-row gap-8 items-center md:items-start text-center md:text-left">
+<div class="relative">
+<div class="w-32 h-32 lg:w-40 lg:h-40 rounded-full bg-cover bg-center border-4 border-primary/20 shadow-lg" data-alt="Portrait of a friendly young woman caregiver" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3Va0BQHqkwLcvz1CYwjzDm1JV2jYv53fskBeiOulctFEXkNesfrRn8yFRYGhwhKncGlO8tYfTnVH9oJB8PK6ZOqLQhWJApI_vteqHInD9VYgwK2xgqzEhGfh6udSpS5lwddkoFffEWU4PgYQTGDv5BGcCKIdbK7EGRnAmgZeQqGHsO6U5CE_bFtRc9SF9HDtp5pMbtyqR5YB2O1L8-qVY2duKoolpkVnP-drTVSYy1dzrk3HSQqfEwxn39frzdFEY-qbsWjBj09w')"></div>
+<div class="absolute bottom-1 right-1 bg-green-500 text-white rounded-full p-1 border-2 border-white flex items-center justify-center" title="Verified Member">
+<span class="material-symbols-outlined text-[16px]">check_circle</span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-2">
+<h2 class="text-3xl font-bold">Elena Rodriguez, 26</h2>
+<span class="px-3 py-1 bg-primary/10 text-primary text-xs font-bold rounded-full uppercase tracking-wider">Verified</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 flex items-center justify-center md:justify-start gap-1 mb-4">
+<span class="material-symbols-outlined text-[18px]">location_on</span> Madrid, ES • Female
+                            </p>
+<div class="flex flex-wrap gap-4 justify-center md:justify-start">
+<div class="bg-background-light dark:bg-slate-800 px-4 py-2 rounded-lg border border-primary/10">
+<p class="text-xs text-slate-400 font-medium uppercase">Rate</p>
+<p class="text-lg font-bold text-primary">€12/hour</p>
+</div>
+<div class="bg-background-light dark:bg-slate-800 px-4 py-2 rounded-lg border border-primary/10">
+<p class="text-xs text-slate-400 font-medium uppercase">Experience</p>
+<p class="text-lg font-bold text-slate-700 dark:text-slate-200">5+ Years</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Key Stats Grid -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 flex flex-col items-center text-center shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl mb-2">groups</span>
+<p class="text-sm text-slate-500 mb-1">Max Children</p>
+<p class="text-xl font-bold">Up to 3</p>
+</div>
+<div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 flex flex-col items-center text-center shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl mb-2">child_care</span>
+<p class="text-sm text-slate-500 mb-1">Age Groups</p>
+<p class="text-xl font-bold">Babies, Toddlers</p>
+</div>
+<div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 flex flex-col items-center text-center shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl mb-2">translate</span>
+<p class="text-sm text-slate-500 mb-1">Languages</p>
+<p class="text-xl font-bold">Spanish, English</p>
+</div>
+</section>
+<!-- About Me -->
+<section class="bg-white dark:bg-slate-800/50 p-8 rounded-xl border border-primary/5 shadow-sm">
+<h3 class="text-xl font-bold mb-4">About Me</h3>
+<p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                        Me describiría como una persona paciente, creativa y responsable. Tengo amplia experiencia cuidando niños de diversas edades y me apasiona ayudar a las familias a encontrar tranquilidad. Disfruto organizando actividades educativas, juegos al aire libre y ayudando con las tareas escolares. Mi objetivo es crear un ambiente seguro y divertido donde los niños se sientan cómodos y felices.
+                    </p>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-2 bg-background-light dark:bg-slate-700 rounded-lg text-sm border border-primary/10">Non-smoker</span>
+<span class="px-4 py-2 bg-background-light dark:bg-slate-700 rounded-lg text-sm border border-primary/10">Has Car</span>
+<span class="px-4 py-2 bg-background-light dark:bg-slate-700 rounded-lg text-sm border border-primary/10">Pet Friendly</span>
+</div>
+</section>
+<!-- Availability -->
+<section class="bg-white dark:bg-slate-800/50 p-8 rounded-xl border border-primary/5 shadow-sm overflow-hidden">
+<h3 class="text-xl font-bold mb-6">Availability</h3>
+<div class="overflow-x-auto">
+<table class="w-full min-w-[500px] text-center">
+<thead>
+<tr class="text-slate-400 text-xs uppercase tracking-wider">
+<th class="py-3 font-medium text-left">Shift</th>
+<th class="py-3 font-medium">Mon</th>
+<th class="py-3 font-medium">Tue</th>
+<th class="py-3 font-medium">Wed</th>
+<th class="py-3 font-medium">Thu</th>
+<th class="py-3 font-medium">Fri</th>
+<th class="py-3 font-medium">Sat</th>
+<th class="py-3 font-medium">Sun</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-primary/5">
+<tr>
+<td class="py-4 text-left text-sm font-medium">Morning</td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary/20"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary/20"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary/20"></div></td>
+</tr>
+<tr>
+<td class="py-4 text-left text-sm font-medium">Afternoon</td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary/20"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary/20"></div></td>
+</tr>
+<tr>
+<td class="py-4 text-left text-sm font-medium">Evening</td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary/20"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary/20"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary/20"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary/20"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary"></div></td>
+<td class="py-4"><div class="mx-auto w-3 h-3 rounded-full bg-primary"></div></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Reviews -->
+<section class="bg-white dark:bg-slate-800/50 p-8 rounded-xl border border-primary/5 shadow-sm">
+<div class="flex items-center justify-between mb-8">
+<h3 class="text-xl font-bold">Reviews (48)</h3>
+<div class="flex items-center gap-2">
+<span class="text-primary font-bold">4.9</span>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-sm fill-current">star</span>
+<span class="material-symbols-outlined text-sm fill-current">star</span>
+<span class="material-symbols-outlined text-sm fill-current">star</span>
+<span class="material-symbols-outlined text-sm fill-current">star</span>
+<span class="material-symbols-outlined text-sm fill-current">star</span>
+</div>
+</div>
+</div>
+<div class="space-y-6">
+<div class="border-b border-primary/5 pb-6">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary">M</div>
+<div>
+<p class="font-bold text-sm">Maria S.</p>
+<p class="text-xs text-slate-400">2 weeks ago</p>
+</div>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-300 italic">"Elena is amazing with our 2-year-old. She's reliable, creative, and the kids love her. Highly recommend!"</p>
+</div>
+<div class="border-b border-primary/5 pb-6">
+<div class="flex items-center gap-3 mb-3">
+<div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary">J</div>
+<div>
+<p class="font-bold text-sm">Javier L.</p>
+<p class="text-xs text-slate-400">1 month ago</p>
+                                }</div>
+</div>
+<p class="text-sm text-slate-600 dark:text-slate-300 italic">"Puntual y muy responsable. Nos ayudó mucho con los deberes de mi hijo mayor. Repetiremos sin duda."</p>
+</div>
+</div>
+<button class="mt-4 text-primary font-bold text-sm flex items-center gap-1">
+                        View all reviews <span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</section>
+</div>
+<!-- Right Column: Sidebar -->
+<div class="space-y-6">
+<!-- Booking Card -->
+<div class="sticky top-24 space-y-6">
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border-2 border-primary shadow-lg">
+<button class="w-full bg-primary text-white font-bold py-4 rounded-xl hover:opacity-90 transition-opacity mb-4">
+                            Book Elena Now
+                        </button>
+<button class="w-full bg-primary/10 text-primary font-bold py-4 rounded-xl hover:bg-primary/20 transition-colors">
+                            Send Message
+                        </button>
+<p class="text-[11px] text-center text-slate-400 mt-4 uppercase tracking-widest font-medium">Usually responds within 1 hour</p>
+</div>
+<!-- Can help with -->
+<div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 shadow-sm">
+<h4 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">task_alt</span> Services
+                        </h4>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> Homework Assistance
+                            </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> Cooking &amp; Meals
+                            </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> Light Housework
+                            </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg">check_circle</span> Grocery Shopping
+                            </li>
+<li class="flex items-center gap-3 text-sm text-slate-400">
+<span class="material-symbols-outlined text-lg">cancel</span> Driving kids
+                            </li>
+</ul>
+</div>
+<!-- Skills -->
+<div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 shadow-sm">
+<h4 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">psychology</span> Skills
+                        </h4>
+<div class="flex flex-wrap gap-2">
+<span class="text-xs px-2 py-1 bg-primary/5 text-primary-dark rounded border border-primary/20">First Aid</span>
+<span class="text-xs px-2 py-1 bg-primary/5 text-primary-dark rounded border border-primary/20">Storytelling</span>
+<span class="text-xs px-2 py-1 bg-primary/5 text-primary-dark rounded border border-primary/20">Arts &amp; Crafts</span>
+<span class="text-xs px-2 py-1 bg-primary/5 text-primary-dark rounded border border-primary/20">Sleep Training</span>
+</div>
+</div>
+<!-- Certifications -->
+<div class="bg-white dark:bg-slate-800/50 p-6 rounded-xl border border-primary/5 shadow-sm">
+<h4 class="font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">verified_user</span> Certifications
+                        </h4>
+<div class="space-y-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-green-100 text-green-600 flex items-center justify-center">
+<span class="material-symbols-outlined">medical_services</span>
+</div>
+<div>
+<p class="text-sm font-bold leading-tight">First Aid Certificate</p>
+<p class="text-xs text-slate-400">Valid until 2025</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center">
+<span class="material-symbols-outlined">badge</span>
+</div>
+<div>
+<p class="text-sm font-bold leading-tight">Work Life Record</p>
+<p class="text-xs text-slate-400">Verified by KindredCare</p>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center">
+<span class="material-symbols-outlined">directions_car</span>
+</div>
+<div>
+<p class="text-sm font-bold leading-tight">Driver's License</p>
+<p class="text-xs text-slate-400">Type B (EU)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="mt-20 border-t border-primary/10 bg-white dark:bg-slate-900 px-6 py-12 lg:px-40">
+<div class="max-w-[1200px] mx-auto grid grid-cols-1 md:grid-cols-4 gap-8">
+<div class="col-span-1 md:col-span-2">
+<div class="flex items-center gap-3 mb-4">
+<div class="text-primary">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 48 48">
+<path d="M4 42.4379C4 42.4379 14.0962 36.0744 24 41.1692C35.0664 46.8624 44 42.2078 44 42.2078L44 7.01134C44 7.01134 35.068 11.6577 24.0031 5.96913C14.0971 0.876274 4 7.27094 4 7.27094L4 42.4379Z"></path>
+</svg>
+</div>
+<h2 class="text-lg font-bold">KindredCare</h2>
+</div>
+<p class="text-sm text-slate-500 max-w-xs">Connecting families with trusted caregivers since 2018. Your peace of mind is our priority.</p>
+</div>
+<div>
+<h4 class="font-bold text-sm mb-4">Company</h4>
+<ul class="space-y-2 text-sm text-slate-500">
+<li><a class="hover:text-primary" href="#">About Us</a></li>
+<li><a class="hover:text-primary" href="#">Careers</a></li>
+<li><a class="hover:text-primary" href="#">Trust &amp; Safety</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold text-sm mb-4">Resources</h4>
+<ul class="space-y-2 text-sm text-slate-500">
+<li><a class="hover:text-primary" href="#">Help Center</a></li>
+<li><a class="hover:text-primary" href="#">Community Guidelines</a></li>
+<li><a class="hover:text-primary" href="#">Pricing</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-[1200px] mx-auto mt-12 pt-8 border-t border-primary/5 text-center text-xs text-slate-400">
+            © 2024 KindredCare Marketplace. All rights reserved.
+        </div>
+</footer>
+</div>
+</body></html>

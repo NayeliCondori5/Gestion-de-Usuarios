@@ -1,0 +1,17 @@
+{
+  "hosting": {
+    "site": "guardianes-de-sonrisas-83e57",
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/login.html"
+      }
+    ]
+  }
+}

@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Guardianes de Sonrisas | Panel de Administración</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    "primary": "#e6b24c",
+                    "background-light": "#f8f7f6",
+                    "background-dark": "#211c11",
+                    "brand-accent": "#e0f2f1",
+                    "brand-green": "#f1f8e9",
+                },
+                fontFamily: {
+                    "display": ["Be Vietnam Pro"]
+                },
+                borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
+            },
+        },
+    }
+</script>
+<style>
+    body { font-family: 'Be Vietnam Pro', sans-serif; }
+    .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Fix para scroll en móviles */
+    .admin-container {
+        display: flex;
+        height: 100vh;
+        overflow: hidden;
+        position: relative;
+    }
+    .main-content {
+        flex: 1;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        transition: all 0.3s ease;
+        width: 100%;
+    }
+    .sidebar {
+        transition: transform 0.3s ease, width 0.3s ease;
+        width: 18rem;
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        z-index: 50;
+        transform: translateX(-100%);
+    }
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+    @media (min-width: 1024px) {
+        .sidebar {
+            position: relative;
+            transform: translateX(0);
+            width: 18rem;
+        }
+        .sidebar.collapsed {
+            transform: translateX(0);
+            width: 5rem;
+        }
+        .sidebar.collapsed .sidebar-text,
+        .sidebar.collapsed .sidebar-title,
+        .sidebar.collapsed .user-info {
+            display: none;
+        }
+        .sidebar.collapsed .sidebar-icon {
+            margin-right: 0;
+        }
+        .sidebar.collapsed nav a {
+            justify-content: center;
+            padding: 0.75rem;
+        }
+    }
+
+    /* Botón flotante para móvil */
+    .mobile-menu-button {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 100;
+        background-color: #e6b24c;
+        color: white;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 15px rgba(230, 178, 76, 0.4);
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    .mobile-menu-button:hover {
+        background-color: #d4a03c;
+        transform: scale(1.1);
+    }
+    .mobile-menu-button span {
+        font-size: 30px;
+    }
+    @media (min-width: 1024px) {
+        .mobile-menu-button {
+            display: none;
+        }
+    }
+
+    /* Overlay para cuando el sidebar está abierto en móvil */
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: rgba(0,0,0,0.5);
+        z-index: 45;
+        display: none;
+    }
+    .sidebar-overlay.active {
+        display: block;
+    }
+
+    /* Estilos para scroll horizontal de la tabla */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: #e6b24c #f0f0f0;
+        margin: 0;
+        width: 100%;
+    }
+    
+    .table-container::-webkit-scrollbar {
+        height: 6px;
+    }
+    
+    .table-container::-webkit-scrollbar-track {
+        background: #f0f0f0;
+        border-radius: 3px;
+    }
+    
+    .table-container::-webkit-scrollbar-thumb {
+        background-color: #e6b24c;
+        border-radius: 3px;
+    }
+    
+    /* Ajuste para que la tabla siempre tenga scroll horizontal cuando sea necesario */
+    table {
+        min-width: 100%;
+    }
+    
+    @media (max-width: 1023px) {
+        table {
+            min-width: 900px; /* Fuerza el ancho para scroll horizontal */
+        }
+        th, td {
+            white-space: nowrap;
+        }
+        /* Ajustar el header móvil */
+        .mobile-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 30;
+            background: white;
+        }
+        .main-content {
+            padding-top: 80px;
+        }
+    }
+</style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+
+<!-- Overlay para móvil -->
+<div id="sidebarOverlay" class="sidebar-overlay" onclick="cerrarSidebarMovil()"></div>
+
+<!-- Botón flotante para móvil -->
+<button id="mobileMenuButton" class="mobile-menu-button lg:hidden">
+  <span class="material-symbols-outlined">menu</span>
+</button>
+
+<div class="admin-container">
+  <!-- Sidebar -->
+  <aside id="sidebar" class="sidebar bg-white dark:bg-slate-900 border-r border-primary/20 flex flex-col relative">
+    <!-- Botón para colapsar/expandir en desktop -->
+    <button id="toggleSidebar" class="absolute -right-3 top-20 bg-primary text-white rounded-full p-1 shadow-lg hover:bg-primary/90 z-10 hidden lg:block">
+      <span class="material-symbols-outlined" id="toggleIcon">chevron_left</span>
+    </button>
+
+    <!-- Botón para cerrar en móvil -->
+    <button id="closeMobileSidebar" class="lg:hidden absolute top-4 right-4 text-slate-500 hover:text-slate-700">
+      <span class="material-symbols-outlined">close</span>
+    </button>
+
+    <div class="p-6 flex items-center gap-3 sidebar-title">
+      <div class="bg-primary rounded-lg p-2 flex items-center justify-center">
+        <span class="material-symbols-outlined text-white">child_care</span>
+      </div>
+      <div class="flex flex-col">
+        <h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100">Guardianes de Sonrisas</h1>
+        <span class="text-xs font-medium text-primary uppercase tracking-widest">Consola Admin</span>
+      </div>
+    </div>
+    
+    <nav class="flex-1 px-4 space-y-2 py-4 overflow-y-auto">
+      <a class="flex items-center gap-3 px-4 py-3 bg-primary/10 text-primary rounded-xl transition-colors" href="#">
+        <span class="material-symbols-outlined sidebar-icon">dashboard</span>
+        <span class="font-medium sidebar-text">Dashboard</span>
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-colors" href="#">
+        <span class="material-symbols-outlined sidebar-icon">family_restroom</span>
+        <span class="font-medium sidebar-text">Gestión de Padres</span>
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-colors" href="#">
+        <span class="material-symbols-outlined sidebar-icon">supervised_user_circle</span>
+        <span class="font-medium sidebar-text">Gestión de Cuidadores</span>
+      </a>
+      <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-colors" href="#">
+        <span class="material-symbols-outlined sidebar-icon">verified_user</span>
+        <span class="font-medium sidebar-text">Verificaciones</span>
+        <span class="ml-auto bg-primary/20 text-primary text-[10px] px-2 py-0.5 rounded-full font-bold sidebar-badge" id="verificationBadge">0</span>
+      </a>
+      
+      <div class="pt-4 border-t border-slate-100 dark:border-slate-800 my-4"></div>
+      
+      <a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-xl transition-colors" href="#">
+        <span class="material-symbols-outlined sidebar-icon">settings</span>
+        <span class="font-medium sidebar-text">Configuración</span>
+      </a>
+    </nav>
+    
+    <div class="p-6 mt-auto">
+      <div class="bg-brand-accent dark:bg-slate-800 p-4 rounded-xl flex items-center gap-3">
+        <div class="size-10 rounded-full bg-primary/30 flex items-center justify-center overflow-hidden border-2 border-white shadow-sm flex-shrink-0">
+          <img class="w-full h-full object-cover" alt="Avatar de administrador" src="https://ui-avatars.com/api/?name=Admin&background=e6b24c&color=fff"/>
+        </div>
+        <div class="flex flex-col min-w-0 user-info">
+          <span class="text-sm font-bold truncate">Administrador</span>
+          <span class="text-xs text-slate-500">Super Admin</span>
+        </div>
+        <button class="ml-auto text-slate-400 hover:text-slate-600 flex-shrink-0" id="logoutBtn">
+          <span class="material-symbols-outlined">logout</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Header móvil (visible solo en móvil) -->
+  <div class="lg:hidden bg-white dark:bg-slate-900 p-4 flex items-center justify-between border-b border-primary/20 fixed top-0 left-0 right-0 z-30">
+    <div class="flex items-center gap-2">
+      <div class="bg-primary rounded-lg p-1.5">
+        <span class="material-symbols-outlined text-white text-xl">child_care</span>
+      </div>
+      <span class="font-bold text-sm">Guardianes de Sonrisas</span>
+    </div>
+    <button class="p-2 text-slate-500" id="mobileNotificationsBtn">
+      <span class="material-symbols-outlined">notifications</span>
+    </button>
+  </div>
+
+  <!-- Main Content -->
+  <main class="flex-1 flex flex-col min-h-0 lg:min-h-screen">
+    <!-- Header desktop -->
+    <header class="h-20 bg-white dark:bg-slate-900 border-b border-primary/10 px-4 lg:px-8 hidden lg:flex items-center justify-between flex-shrink-0">
+      <div class="flex-1 max-w-xl">
+        <div class="relative">
+          <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+          <input class="w-full pl-10 pr-4 py-2.5 bg-background-light dark:bg-slate-800 border-none rounded-xl focus:ring-2 focus:ring-primary/50 text-sm" placeholder="Buscar padres, cuidadores o reservas..." type="text" id="searchInput"/>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 lg:gap-4">
+        <button class="relative p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg">
+          <span class="material-symbols-outlined">notifications</span>
+          <span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white"></span>
+        </button>
+        <button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg">
+          <span class="material-symbols-outlined">help</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dashboard Content - Scrollable -->
+    <div class="main-content p-4 lg:p-8 pt-20 lg:pt-8">
+      <!-- Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6 mb-8">
+        <div class="bg-white dark:bg-slate-900 p-4 lg:p-6 rounded-xl border border-primary/10 shadow-sm flex flex-col">
+          <div class="flex justify-between items-start mb-4">
+            <div class="p-2 lg:p-3 bg-blue-50 dark:bg-blue-900/20 text-blue-600 rounded-lg">
+              <span class="material-symbols-outlined">family_restroom</span>
+            </div>
+            <span class="text-xs font-bold text-green-500 bg-green-50 px-2 py-1 rounded-full" id="parentsTrend">+12%</span>
+          </div>
+          <span class="text-slate-500 text-xs lg:text-sm font-medium">Total de Padres</span>
+          <span class="text-xl lg:text-2xl font-bold mt-1 summary-parents">5</span>
+        </div>
+        
+        <div class="bg-white dark:bg-slate-900 p-4 lg:p-6 rounded-xl border border-primary/10 shadow-sm flex flex-col">
+          <div class="flex justify-between items-start mb-4">
+            <div class="p-2 lg:p-3 bg-brand-green dark:bg-green-900/20 text-green-600 rounded-lg">
+              <span class="material-symbols-outlined">supervised_user_circle</span>
+            </div>
+            <span class="text-xs font-bold text-green-500 bg-green-50 px-2 py-1 rounded-full" id="caregiversTrend">+5%</span>
+          </div>
+          <span class="text-slate-500 text-xs lg:text-sm font-medium">Total de Cuidadores</span>
+          <span class="text-xl lg:text-2xl font-bold mt-1 summary-caregivers">3</span>
+        </div>
+        
+        <div class="bg-white dark:bg-slate-900 p-4 lg:p-6 rounded-xl border border-primary/10 shadow-sm flex flex-col">
+          <div class="flex justify-between items-start mb-4">
+            <div class="p-2 lg:p-3 bg-orange-50 dark:bg-orange-900/20 text-orange-600 rounded-lg">
+              <span class="material-symbols-outlined">pending_actions</span>
+            </div>
+            <span class="text-xs font-bold text-red-500 bg-red-50 px-2 py-1 rounded-full" id="pendingTrend">-8%</span>
+          </div>
+          <span class="text-slate-500 text-xs lg:text-sm font-medium">Verificaciones Pendientes</span>
+          <span class="text-xl lg:text-2xl font-bold mt-1 summary-verifications">0</span>
+        </div>
+        
+        <div class="bg-white dark:bg-slate-900 p-4 lg:p-6 rounded-xl border border-primary/10 shadow-sm flex flex-col">
+          <div class="flex justify-between items-start mb-4">
+            <div class="p-2 lg:p-3 bg-brand-accent dark:bg-teal-900/20 text-teal-600 rounded-lg">
+              <span class="material-symbols-outlined">calendar_today</span>
+            </div>
+            <span class="text-xs font-bold text-green-500 bg-green-50 px-2 py-1 rounded-full">+15%</span>
+          </div>
+          <span class="text-slate-500 text-xs lg:text-sm font-medium">Reservas Activas</span>
+          <span class="text-xl lg:text-2xl font-bold mt-1">0</span>
+        </div>
+      </div>
+
+      <!-- Indicador de scroll para móvil -->
+      <div class="text-xs text-primary text-center py-2 flex items-center justify-center gap-1 lg:hidden">
+        <span class="material-symbols-outlined text-[16px]">swipe</span> Desliza hacia la derecha para ver más columnas
+      </div>
+
+      <!-- User Management Section -->
+      <div class="bg-white dark:bg-slate-900 rounded-xl border border-primary/10 shadow-sm flex flex-col">
+        <div class="p-4 lg:p-6 border-b border-primary/10">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <h2 class="text-lg lg:text-xl font-bold text-slate-800 dark:text-slate-100">Gestión de Usuarios</h2>
+            <div class="flex flex-wrap gap-2 lg:gap-3">
+              <div class="relative min-w-[120px] lg:min-w-[140px]">
+                <select id="roleFilter" class="appearance-none w-full bg-background-light dark:bg-slate-800 border-none rounded-xl text-xs lg:text-sm pl-3 lg:pl-4 pr-8 lg:pr-10 py-2 focus:ring-2 focus:ring-primary/50">
+                  <option value="all">Todos los Roles</option>
+                  <option value="parent">Padre/Tutor</option>
+                  <option value="sitter">Niñero/Cuidador</option>
+                  <option value="admin">Administrador</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-sm">keyboard_arrow_down</span>
+              </div>
+              
+              <div class="relative min-w-[120px] lg:min-w-[140px]">
+                <select id="statusFilter" class="appearance-none w-full bg-background-light dark:bg-slate-800 border-none rounded-xl text-xs lg:text-sm pl-3 lg:pl-4 pr-8 lg:pr-10 py-2 focus:ring-2 focus:ring-primary/50">
+                  <option value="all">Todos los Estados</option>
+                  <option value="Active">Activo</option>
+                  <option value="Inactive">Inactivo</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-sm">keyboard_arrow_down</span>
+              </div>
+              
+              <div class="relative min-w-[120px] lg:min-w-[140px]">
+                <select id="verificationFilter" class="appearance-none w-full bg-background-light dark:bg-slate-800 border-none rounded-xl text-xs lg:text-sm pl-3 lg:pl-4 pr-8 lg:pr-10 py-2 focus:ring-2 focus:ring-primary/50">
+                  <option value="all">Verificación</option>
+                  <option value="Verified">Verificado</option>
+                  <option value="Pending">Pendiente</option>
+                  <option value="Rejected">Rechazado</option>
+                </select>
+                <span class="material-symbols-outlined absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none text-sm">keyboard_arrow_down</span>
+              </div>
+              
+              <button class="bg-primary text-white px-4 lg:px-6 py-2 rounded-xl font-bold text-xs lg:text-sm hover:bg-primary/90 transition-all flex items-center gap-2">
+                <span class="material-symbols-outlined text-[18px]">add</span> 
+                <span class="hidden sm:inline">Agregar Usuario</span>
+                <span class="sm:hidden">Agregar</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Contenedor con scroll horizontal -->
+        <div class="table-container">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-background-light/50 dark:bg-slate-800/50">
+                <th class="px-3 lg:px-6 py-3 lg:py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Nombre</th>
+                <th class="px-3 lg:px-6 py-3 lg:py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Correo</th>
+                <th class="px-3 lg:px-6 py-3 lg:py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Rol</th>
+                <th class="px-3 lg:px-6 py-3 lg:py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Verificación</th>
+                <th class="px-3 lg:px-6 py-3 lg:py-4 text-xs font-bold text-slate-500 uppercase tracking-wider">Estado</th>
+                <th class="px-3 lg:px-6 py-3 lg:py-4 text-xs font-bold text-slate-500 uppercase tracking-wider text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="usersTable" class="divide-y divide-primary/5">
+              <!-- Usuarios desde Firestore -->
+            </tbody>
+          </table>
+        </div>
+        
+        <div class="p-4 lg:p-6 bg-background-light/30 dark:bg-slate-800/30 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-primary/10">
+          <span class="text-xs lg:text-sm text-slate-500" id="paginationInfo">Mostrando 1-5 de 8 usuarios</span>
+          <div class="flex items-center gap-2">
+            <button class="p-1 lg:p-2 border border-primary/10 rounded-lg hover:bg-white dark:hover:bg-slate-700 disabled:opacity-50" id="prevPage" disabled>
+              <span class="material-symbols-outlined">chevron_left</span>
+            </button>
+            <span id="currentPage" class="px-2 lg:px-3 py-1 bg-primary text-white rounded-lg text-sm font-bold">1</span>
+            <button class="p-1 lg:p-2 border border-primary/10 rounded-lg hover:bg-white dark:hover:bg-slate-700" id="nextPage">
+              <span class="material-symbols-outlined">chevron_right</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal de edición -->
+<div id="editModal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50 p-4">
+  <div class="bg-white dark:bg-slate-900 p-4 lg:p-6 rounded-xl w-full max-w-md">
+    <h3 class="text-lg font-bold mb-4">Editar Usuario</h3>
+    <form id="editForm" class="space-y-3">
+      <input type="text" id="editName" class="w-full border rounded-xl px-3 py-2 text-sm" placeholder="Nombre completo"/>
+      <input type="email" id="editEmail" class="w-full border rounded-xl px-3 py-2 text-sm" placeholder="Correo electrónico"/>
+      <select id="editRole" class="w-full border rounded-xl px-3 py-2 text-sm">
+        <option value="parent">Padre/Tutor</option>
+        <option value="sitter">Niñero/Cuidador</option>
+        <option value="admin">Administrador</option>
+      </select>
+      <select id="editVerification" class="w-full border rounded-xl px-3 py-2 text-sm">
+        <option value="Verified">Verificado</option>
+        <option value="Pending">Pendiente</option>
+        <option value="Rejected">Rechazado</option>
+      </select>
+      <select id="editStatus" class="w-full border rounded-xl px-3 py-2 text-sm">
+        <option value="Active">Activo</option>
+        <option value="Inactive">Inactivo</option>
+      </select>
+      <div class="flex justify-end gap-3 mt-4">
+        <button type="button" onclick="cerrarModal()" class="px-4 py-2 bg-gray-300 rounded-xl hover:bg-gray-400 transition-colors text-sm">Cancelar</button>
+        <button type="submit" class="px-4 py-2 bg-primary text-white rounded-xl hover:bg-primary/90 transition-colors text-sm">Guardar Cambios</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Firebase JS -->
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-app.js";
+  import { getFirestore, collection, getDocs, deleteDoc, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
+  import { getAuth, signOut } from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyDEaVBVmwfnR_2XMCFhtkNIZJSDBiCMSeI",
+    authDomain: "guardianes-de-sonrisas.firebaseapp.com",
+    projectId: "guardianes-de-sonrisas",
+    storageBucket: "guardianes-de-sonrisas.firebasestorage.app",
+    messagingSenderId: "995781366997",
+    appId: "1:995781366997:web:9ac35a7dbf659d9147be5c",
+    measurementId: "G-PQDMF5MHBE"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const auth = getAuth(app);
+
+  let usuarios = [];
+  let usuariosFiltrados = [];
+  let usuarioEditando = null;
+  let currentPage = 1;
+  const itemsPerPage = 5;
+
+  // Función para abrir sidebar en móvil
+  window.abrirSidebarMovil = function() {
+    document.getElementById('sidebar').classList.add('mobile-open');
+    document.getElementById('sidebarOverlay').classList.add('active');
+  }
+
+  window.cerrarSidebarMovil = function() {
+    document.getElementById('sidebar').classList.remove('mobile-open');
+    document.getElementById('sidebarOverlay').classList.remove('active');
+  }
+
+  // Event listeners para móvil
+  document.getElementById('mobileMenuButton').addEventListener('click', abrirSidebarMovil);
+  document.getElementById('closeMobileSidebar').addEventListener('click', cerrarSidebarMovil);
+
+  // Función para colapsar/expandir sidebar en desktop
+  const sidebar = document.getElementById('sidebar');
+  const toggleSidebar = document.getElementById('toggleSidebar');
+  const toggleIcon = document.getElementById('toggleIcon');
+  
+  if (toggleSidebar) {
+    toggleSidebar.addEventListener('click', () => {
+      sidebar.classList.toggle('collapsed');
+      if (sidebar.classList.contains('collapsed')) {
+        toggleIcon.textContent = 'chevron_right';
+      } else {
+        toggleIcon.textContent = 'chevron_left';
+      }
+    });
+  }
+
+  // Cerrar sesión
+  document.getElementById("logoutBtn").addEventListener("click", async () => {
+    try {
+      await signOut(auth);
+      window.location.href = "login.html";
+    } catch (error) {
+      console.error("Error al cerrar sesión:", error);
+    }
+  });
+
+  async function cargarUsuarios() {
+    const querySnapshot = await getDocs(collection(db, "users"));
+    usuarios = [];
+    querySnapshot.forEach((docSnap) => {
+      usuarios.push({ id: docSnap.id, ...docSnap.data() });
+    });
+    aplicarFiltros();
+    actualizarTarjetasResumen();
+  }
+
+  function aplicarFiltros() {
+    const rol = document.getElementById("roleFilter").value;
+    const estado = document.getElementById("statusFilter").value;
+    const verificacion = document.getElementById("verificationFilter").value;
+    const busqueda = document.getElementById("searchInput").value.toLowerCase();
+
+    usuariosFiltrados = usuarios.filter(user => {
+      if (rol !== "all" && user.role !== rol) return false;
+      if (estado !== "all" && user.status !== estado) return false;
+      if (verificacion !== "all" && user.verification !== verificacion) return false;
+      if (busqueda) {
+        const nombre = (user.fullName || "").toLowerCase();
+        const email = (user.email || "").toLowerCase();
+        if (!nombre.includes(busqueda) && !email.includes(busqueda)) return false;
+      }
+      return true;
+    });
+
+    currentPage = 1;
+    renderTablaPaginada();
+  }
+
+  function renderTablaPaginada() {
+    const start = (currentPage - 1) * itemsPerPage;
+    const end = start + itemsPerPage;
+    const usuariosPagina = usuariosFiltrados.slice(start, end);
+    renderTabla(usuariosPagina);
+    actualizarPaginacion();
+  }
+
+  function renderTabla(lista) {
+    const table = document.getElementById("usersTable");
+    if (!lista.length) {
+      table.innerHTML = '<tr><td colspan="6" class="text-center py-8 text-slate-500">No hay usuarios para mostrar</td></tr>';
+      return;
+    }
+
+    table.innerHTML = "";
+
+    lista.forEach((user) => {
+      let verifHTML = '';
+      if (user.verification === "Verified") {
+        verifHTML = '<div class="flex items-center gap-1 text-green-600"><span class="material-symbols-outlined text-[18px]">verified</span><span class="text-xs font-bold whitespace-nowrap">Verificado</span></div>';
+      } else if (user.verification === "Pending") {
+        verifHTML = '<div class="flex items-center gap-1 text-orange-600"><span class="material-symbols-outlined text-[18px]">hourglass_empty</span><span class="text-xs font-bold whitespace-nowrap">Pendiente</span></div>';
+      } else if (user.verification === "Rejected") {
+        verifHTML = '<div class="flex items-center gap-1 text-red-600"><span class="material-symbols-outlined text-[18px]">cancel</span><span class="text-xs font-bold whitespace-nowrap">Rechazado</span></div>';
+      } else {
+        verifHTML = user.verification || "-";
+      }
+
+      let estadoHTML = '';
+      if (user.status === "Active") {
+        estadoHTML = '<div class="flex items-center gap-2"><span class="size-2 bg-green-500 rounded-full"></span><span class="text-sm font-medium whitespace-nowrap">Activo</span></div>';
+      } else if (user.status === "Inactive") {
+        estadoHTML = '<div class="flex items-center gap-2"><span class="size-2 bg-slate-300 dark:bg-slate-600 rounded-full"></span><span class="text-sm font-medium whitespace-nowrap">Inactivo</span></div>';
+      } else {
+        estadoHTML = user.status || "-";
+      }
+
+      let rolHTML = '';
+      if (user.role === "parent") {
+        rolHTML = '<span class="text-xs font-bold px-2 py-1 rounded-full bg-blue-100 text-blue-700 whitespace-nowrap">Padre/Tutor</span>';
+      } else if (user.role === "sitter") {
+        rolHTML = '<span class="text-xs font-bold px-2 py-1 rounded-full bg-green-100 text-green-700 whitespace-nowrap">Niñero/Cuidador</span>';
+      } else if (user.role === "admin") {
+        rolHTML = '<span class="text-xs font-bold px-2 py-1 rounded-full bg-purple-100 text-purple-700 whitespace-nowrap">Administrador</span>';
+      } else {
+        rolHTML = '<span class="text-xs font-bold px-2 py-1 rounded-full bg-gray-100 text-gray-700 whitespace-nowrap">Desconocido</span>';
+      }
+
+      const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.fullName || "User")}&background=e6b24c&color=fff&size=40`;
+
+      const row = document.createElement("tr");
+      row.className = "hover:bg-slate-50/50 dark:hover:bg-slate-800/50 transition-colors";
+      row.innerHTML = `
+        <td class="px-3 lg:px-6 py-3 lg:py-4">
+          <div class="flex items-center gap-2 lg:gap-3">
+            <div class="size-8 lg:size-9 rounded-full bg-slate-100 overflow-hidden flex-shrink-0">
+              <img class="w-full h-full object-cover" alt="Avatar" src="${avatarUrl}" loading="lazy"/>
+            </div>
+            <span class="font-medium text-sm lg:text-base whitespace-nowrap">${user.fullName || "-"}</span>
+          </div>
+        </td>
+        <td class="px-3 lg:px-6 py-3 lg:py-4 text-slate-600 dark:text-slate-400 text-xs lg:text-sm whitespace-nowrap">${user.email}</td>
+        <td class="px-3 lg:px-6 py-3 lg:py-4">${rolHTML}</td>
+        <td class="px-3 lg:px-6 py-3 lg:py-4">${verifHTML}</td>
+        <td class="px-3 lg:px-6 py-3 lg:py-4">${estadoHTML}</td>
+        <td class="px-3 lg:px-6 py-3 lg:py-4 text-right">
+          <div class="flex justify-end gap-1 lg:gap-2 whitespace-nowrap">
+            ${user.verification === "Pending" ? `
+              <button class="bg-primary/20 text-primary text-xs font-bold px-2 lg:px-3 py-1 rounded-lg hover:bg-primary/30 transition-colors whitespace-nowrap" onclick="verificarUsuario('${user.id}')">
+                Verificar
+              </button>
+            ` : ''}
+            <button onclick="abrirModal('${user.id}')" class="p-1 text-slate-400 hover:text-primary transition-colors" title="Editar">
+              <span class="material-symbols-outlined text-[18px] lg:text-[20px]">edit</span>
+            </button>
+            <button onclick="eliminarUsuario('${user.id}')" class="p-1 text-slate-400 hover:text-red-500 transition-colors" title="Eliminar">
+              <span class="material-symbols-outlined text-[18px] lg:text-[20px]">delete</span>
+            </button>
+          </div>
+        </td>
+      `;
+      table.appendChild(row);
+    });
+  }
+
+  function actualizarPaginacion() {
+    const totalPaginas = Math.ceil(usuariosFiltrados.length / itemsPerPage);
+    document.getElementById("paginationInfo").textContent = 
+      `Mostrando ${Math.min((currentPage - 1) * itemsPerPage + 1, usuariosFiltrados.length)}-${Math.min(currentPage * itemsPerPage, usuariosFiltrados.length)} de ${usuariosFiltrados.length} usuarios`;
+    
+    document.getElementById("prevPage").disabled = currentPage === 1;
+    document.getElementById("nextPage").disabled = currentPage === totalPaginas || totalPaginas === 0;
+    document.getElementById("currentPage").textContent = currentPage;
+  }
+
+  function actualizarTarjetasResumen() {
+    const totalParents = usuarios.filter(u => u.role?.toLowerCase() === "parent").length;
+    const totalCaregivers = usuarios.filter(u => u.role?.toLowerCase() === "sitter").length;
+    const pendingVerifications = usuarios.filter(u => u.verification === "Pending").length;
+
+    document.querySelector(".summary-parents").textContent = totalParents;
+    document.querySelector(".summary-caregivers").textContent = totalCaregivers;
+    document.querySelector(".summary-verifications").textContent = pendingVerifications;
+    document.getElementById("verificationBadge").textContent = pendingVerifications;
+  }
+
+  window.verificarUsuario = async function(uid) {
+    if (confirm("¿Verificar este usuario?")) {
+      try {
+        await updateDoc(doc(db, "users", uid), { verification: "Verified" });
+        alert("Usuario verificado correctamente");
+        cargarUsuarios();
+      } catch (error) {
+        alert("Error al verificar: " + error.message);
+      }
+    }
+  }
+
+  window.eliminarUsuario = async function(uid) {
+    if (confirm("¿Estás seguro de que quieres eliminar este usuario?")) {
+      try {
+        await deleteDoc(doc(db, "users", uid));
+        alert("Usuario eliminado correctamente");
+        cargarUsuarios();
+      } catch (error) {
+        alert("Error al eliminar: " + error.message);
+      }
+    }
+  }
+
+  window.abrirModal = function(uid) {
+    usuarioEditando = usuarios.find(u => u.id === uid);
+    if (!usuarioEditando) return;
+
+    document.getElementById("editName").value = usuarioEditando.fullName || "";
+    document.getElementById("editEmail").value = usuarioEditando.email || "";
+    document.getElementById("editRole").value = usuarioEditando.role || "parent";
+    document.getElementById("editVerification").value = usuarioEditando.verification || "Pending";
+    document.getElementById("editStatus").value = usuarioEditando.status || "Inactive";
+
+    document.getElementById("editModal").classList.remove("hidden");
+    document.getElementById("editModal").classList.add("flex");
+  }
+
+  window.cerrarModal = function() {
+    document.getElementById("editModal").classList.add("hidden");
+    document.getElementById("editModal").classList.remove("flex");
+    usuarioEditando = null;
+  }
+
+  // Event listeners
+  document.getElementById("editForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!usuarioEditando) return;
+
+    const updatedUser = {
+      fullName: document.getElementById("editName").value,
+      email: document.getElementById("editEmail").value,
+      role: document.getElementById("editRole").value,
+      verification: document.getElementById("editVerification").value,
+      status: document.getElementById("editStatus").value,
+    };
+
+    try {
+      await updateDoc(doc(db, "users", usuarioEditando.id), updatedUser);
+      alert("Usuario actualizado correctamente");
+      cerrarModal();
+      cargarUsuarios();
+    } catch (error) {
+      alert("Error al actualizar: " + error.message);
+    }
+  });
+
+  document.getElementById("roleFilter").addEventListener("change", aplicarFiltros);
+  document.getElementById("statusFilter").addEventListener("change", aplicarFiltros);
+  document.getElementById("verificationFilter").addEventListener("change", aplicarFiltros);
+  document.getElementById("searchInput").addEventListener("input", aplicarFiltros);
+  
+  document.getElementById("prevPage").addEventListener("click", () => {
+    if (currentPage > 1) {
+      currentPage--;
+      renderTablaPaginada();
+    }
+  });
+  
+  document.getElementById("nextPage").addEventListener("click", () => {
+    const totalPaginas = Math.ceil(usuariosFiltrados.length / itemsPerPage);
+    if (currentPage < totalPaginas) {
+      currentPage++;
+      renderTablaPaginada();
+    }
+  });
+
+  // Cerrar sidebar al hacer clic en un enlace (móvil)
+  document.querySelectorAll('.sidebar a').forEach(link => {
+    link.addEventListener('click', () => {
+      if (window.innerWidth < 1024) {
+        cerrarSidebarMovil();
+      }
+    });
+  });
+
+  // Cargar usuarios al iniciar
+  cargarUsuarios();
+
+  // Inicializar con datos de ejemplo si no hay conexión a Firebase
+  setTimeout(() => {
+    if (usuarios.length === 0) {
+      usuarios = [
+        { id: '1', fullName: 'Mari Cruz', email: 'mari@gmail.com', role: 'parent', verification: 'Verified', status: 'Active' },
+        { id: '2', fullName: 'Olivia', email: 'oli@gmail.com', role: 'parent', verification: 'Verified', status: 'Active' },
+        { id: '3', fullName: 'Faviola Co', email: 'cafaviola22@gmail.com', role: 'parent', verification: 'Verified', status: 'Active' },
+        { id: '4', fullName: 'Emerson Cruz', email: 'emersoncruz077@gmail.com', role: 'parent', verification: 'Verified', status: 'Active' },
+        { id: '5', fullName: 'Paola Ovando', email: 'paolaovando@gmail.com', role: 'admin', verification: 'Verified', status: 'Active' },
+        { id: '6', fullName: 'Nayeli Aquino', email: 'nayeliaquino@gmail.com', role: 'admin', verification: 'Verified', status: 'Active' },
+        { id: '7', fullName: 'Kia', email: 'kia@gmail.com', role: 'parent', verification: 'Verified', status: 'Active' }
+      ];
+      aplicarFiltros();
+      actualizarTarjetasResumen();
+    }
+  }, 1000);
+</script>
+
+<!-- Script adicional para manejar el scroll horizontal -->
+<script>
+  // Mostrar/ocultar indicador de scroll basado en la posición del scroll
+  document.addEventListener('DOMContentLoaded', function() {
+    const tableContainer = document.querySelector('.table-container');
+    if (tableContainer) {
+      tableContainer.addEventListener('scroll', function() {
+        const indicator = document.querySelector('.text-primary.text-center.py-2');
+        if (indicator) {
+          if (this.scrollLeft > 10) {
+            indicator.style.opacity = '0.3';
+          } else {
+            indicator.style.opacity = '1';
+          }
+        }
+      });
+    }
+  });
+</script>
+</body>
+</html>
